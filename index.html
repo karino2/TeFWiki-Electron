@@ -34,6 +34,21 @@
         .content ul {
             margin-top: 0.2em;
         }
+        .page-heading .level-left,
+        .page-heading .level-left > .level-item {
+            flex-shrink: 1;
+            min-width: 0;
+        }
+        .page-heading {
+            column-gap: 1rem;
+        }
+        #title {
+            overflow-wrap: anywhere;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
         .prism-number,
         .prism-tag {
         	color: #905;
@@ -66,7 +81,7 @@
     <div class="section">
         <div class="columns">
             <div class="column is-four-fifths">
-                <nav class="level">
+                <nav class="level page-heading">
                     <div class="level-left">
                         <div class="level-item">
                             <div class="container">
