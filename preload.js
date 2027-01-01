@@ -287,6 +287,11 @@ window.addEventListener('DOMContentLoaded', () => {
     }
 
     const title = document.getElementById('title')
+    const setPageTitle = (fname) => {
+        const pageTitle = fname.substring(0, fname.length-3)
+        title.innerText = pageTitle
+        title.title = pageTitle
+    }
     const dateElem = document.getElementById('date')
 
     const backlinksSection = document.getElementById('backlinks-section')
@@ -338,7 +343,7 @@ window.addEventListener('DOMContentLoaded', () => {
 
     ipcRenderer.on('update-md', (event, fname, mtime, html, relativeDir, sibWikis) => {
         mdname = fname
-        title.innerText = fname.substring(0, fname.length-3)
+        setPageTitle(fname)
         dateElem.innerText = mtime
         viewRoot.innerHTML = html
 
@@ -351,7 +356,7 @@ window.addEventListener('DOMContentLoaded', () => {
         prevFname = mdname
         mdname = fname
         prevTitle = title.innerText
-        title.innerText = fname.substring(0, fname.length-3)
+        setPageTitle(fname)
         dateElem.innerText = "(new)"
         toCreateNewMode()
     })
